@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Статистика · Кому дарю?</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../favicon.svg" />
+    <style>
+      @font-face {
+        font-family: Lora;
+        src: url(../fonts/lora-cyrillic-500-normal.woff2);
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Manrope;
+        src: url(../fonts/manrope-cyrillic-wght-normal.woff2);
+        font-weight: 200 800;
+        font-display: swap;
+        unicode-range: U+0400-052F, U+2116;
+      }
+      @font-face {
+        font-family: Manrope;
+        src: url(../fonts/manrope-latin-wght-normal.woff2);
+        font-weight: 200 800;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :root {
+        color: #163b31;
+        background: #faf9f1;
+        font:
+          550 16px/1.48 Manrope,
+          Arial,
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        border-top: 10px solid transparent;
+        border-image: repeating-linear-gradient(
+            120deg,
+            #b6262e 0 16px,
+            #faf9f1 16px 27px,
+            #20523e 27px 43px,
+            #faf9f1 43px 54px
+          )
+          10;
+      }
+      main {
+        width: min(920px, 92%);
+        margin: 0 auto 50px;
+      }
+      header,
+      nav,
+      .tools,
+      .spread,
+      .summary,
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      header {
+        padding: 24px 0;
+        border-bottom: 1px solid #163b313d;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 21px;
+        font-weight: 800;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+        min-height: 44px;
+        border: 0;
+        border-radius: 10px;
+      }
+      button {
+        background: transparent;
+        font-weight: 750;
+        cursor: pointer;
+        padding: 7px 12px;
+      }
+      button:hover {
+        background: #e8e9df;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: progress;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #cc8326;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      .big {
+        font:
+          500 clamp(34px, 5vw, 55px)/1.14 Lora,
+          Georgia,
+          serif;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      h2 {
+        font-size: 26px;
+        margin: 0 0 12px;
+      }
+      p {
+        margin: 10px 0;
+        color: #526960;
+      }
+      #login {
+        width: min(100%, 440px);
+        margin: clamp(54px, 13vh, 150px) auto;
+      }
+      #login h1 {
+        margin-bottom: 26px;
+      }
+      input {
+        display: block;
+        width: 100%;
+        margin: 7px 0 17px;
+        border: 1px solid #9faea2;
+        background: white;
+        padding: 13px;
+        font-size: 18px;
+      }
+      #login button {
+        background: #b6262e;
+        color: white;
+        width: 100%;
+        padding: 14px;
+      }
+      #notice {
+        color: #a52128;
+        font-weight: 700;
+      }
+      .tools {
+        gap: 4px;
+      }
+      nav {
+        margin: 32px 0 25px;
+        flex-wrap: wrap;
+      }
+      #period {
+        display: flex;
+        gap: 3px;
+        background: #e8ebe1;
+        border-radius: 13px;
+        padding: 4px;
+      }
+      #period button {
+        font-size: 15px;
+        min-height: 40px;
+      }
+      [aria-pressed="true"],
+      [aria-pressed="true"]:hover {
+        background: #1b4939;
+        color: #fff;
+      }
+      .summary {
+        background: #174134;
+        color: #fffaf0;
+        border-radius: 18px;
+        padding: 26px 30px;
+        align-items: stretch;
+      }
+      .summary div {
+        flex: 1;
+      }
+      .summary div + div {
+        padding-left: 24px;
+        border-left: 1px solid #ffffff47;
+      }
+      .big {
+        font:
+          750 clamp(32px, 5vw, 54px)/1.25 Manrope,
+          Arial,
+          sans-serif;
+        display: block;
+        font-variant-numeric: tabular-nums;
+      }
+      .spread {
+        align-items: flex-start;
+        gap: 46px;
+        margin: 32px 0;
+      }
+      .spread section {
+        flex: 1;
+      }
+      .line {
+        padding: 10px 0;
+        border-bottom: 1px solid #163b3128;
+      }
+      .line b {
+        font-size: 20px;
+      }
+      footer,
+      p.small {
+        font-size: 15px;
+        color: #51665e;
+      }
+      details {
+        margin-top: 20px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 750;
+        color: #163b31;
+      }
+      @media (max-width: 735px) {
+        .spread {
+          display: block;
+        }
+        .spread section + section {
+          margin-top: 28px;
+        }
+        .tools button {
+          padding: 5px 7px;
+          font-size: 14px;
+        }
+        header {
+          padding: 13px 0;
+        }
+        a {
+          font-size: 18px;
+          gap: 6px;
+        }
+        nav {
+          margin: 22px 0 16px;
+        }
+        #period {
+          width: 100%;
+        }
+        #period button {
+          padding: 4px;
+          flex: auto;
+          font-size: 14px;
+        }
+        .summary {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          padding: 18px;
+          gap: 12px;
+        }
+        .summary div + div {
+          padding-left: 12px;
+        }
+        .summary div:last-child {
+          grid-column: span 2;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border: 0;
+          border-top: 1px solid #ffffff47;
+          padding: 10px 0 0;
+        }
+        .summary div:last-child b {
+          font-size: 26px;
+          order: 2;
+        }
+        .summary div {
+          font-size: 15px;
+        }
+        .spread {
+          margin-top: 24px;
+        }
+        h2 {
+          font-size: 23px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../"
+          ><img width="28" height="28" src="../favicon.svg" alt="" />Кому
+          дарю?</a
+        >
+        <div class="tools" hidden>
+          <button id="refresh">Обновить</button><button id="exit">Выйти</button>
+        </div>
+      </header>
+      <form id="login" method="post">
+        <h1>Статистика</h1>
+        <input
+          type="hidden"
+          name="username"
+          value="dfantomasd"
+          autocomplete="username"
+        />
+        <label
+          >Пароль владельца<input
+            type="password"
+            id="pass"
+            autocomplete="current-password"
+            required
+            maxlength="120"
+        /></label>
+        <button>Открыть отчёт</button>
+        <p class="small">Цифры видны только после входа.</p>
+      </form>
+      <p id="notice" role="alert"></p>
+      <article hidden>
+        <nav>
+          <h1>Статистика</h1>
+          <div id="period" aria-label="Период">
+            <button data-days="1" aria-pressed="true">Сегодня</button
+            ><button data-days="7">7 дней</button
+            ><button data-days="30">30 дней</button
+            ><button data-days="90">90 дней</button>
+          </div>
+        </nav>
+        <div class="summary" aria-live="polite">
+          <div><b class="big" id="visitors"></b>Посетители</div>
+          <div><b class="big" id="users"></b>Воспользовались</div>
+          <div><b class="big" id="conversion"></b>Доля посетителей</div>
+        </div>
+        <p class="small" id="asof"></p>
+        <div class="spread">
+          <section>
+            <h2>За выбранный период</h2>
+            <div class="line">Создали обменов <b id="created"></b></div>
+            <div class="line">Добавили анкет <b id="entries"></b></div>
+            <div class="line">Провели жеребьёвок <b id="draws"></b></div>
+            <div class="line">Играли с оленем <b id="players"></b></div>
+          </section>
+          <section>
+            <h2>Сейчас на сайте</h2>
+            <div class="line">
+              Действующие обмены <b id="currentExchanges"></b>
+            </div>
+            <div class="line">Анкеты в них <b id="currentEntries"></b></div>
+            <div class="line">
+              Обмены с жеребьёвкой <b id="currentDraws"></b>
+            </div>
+            <p class="small">
+              Включая обмены, созданные до запуска счётчика. Удалённые и
+              просроченные исключены.
+            </p>
+          </section>
+        </div>
+        <footer>
+          Отсчёт с 14 декабря 2026 года. Даты по Москве. Каждый период включает
+          сегодняшний день.
+          <details>
+            <summary>Как читать цифры</summary>
+            <p>
+              Посетители — разные браузеры, которые открывали сайт за период.
+              Обновления страницы и повторные визиты в одном браузере не
+              увеличивают число. Один человек с двух устройств может считаться
+              дважды. При блокировке счётчика посещение может не попасть в
+              отчёт.
+            </p>
+            <p>
+              Воспользовались — посетители, которые создали обмен,
+              присоединились, провели жеребьёвку или открыли свой конверт. Доля
+              показывает, сколько таких посетителей среди всех. Игру считаем
+              отдельно с первого прыжка.
+            </p>
+            <p>
+              Анкеты считаются при добавлении, включая организаторов, которые
+              участвуют сами. Один человек может заполнить анкеты в нескольких
+              обменах. Удаление обмена не отменяет уже учтённые действия.
+            </p>
+          </details>
+        </footer>
+      </article>
+    </main>
+    <script src="./report.js"></script>
+  </body>
+</html>
